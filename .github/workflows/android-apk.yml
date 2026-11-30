@@ -15,7 +15,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
@@ -31,7 +31,7 @@ jobs:
           export_debug: true
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: PROJECT-ARENA-APK
           path: build/**/*.apk
