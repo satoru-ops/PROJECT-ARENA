@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -64,6 +64,12 @@ jobs:
 
       - name: Set version code
         run: sed -i "s/^version\/code=.*/version\/code=${{ github.run_number }}/" export_presets.cfg
+
+      - name: Verify project settings
+        run: |
+          grep -q 'import_etc2_astc=true' project.godot || { echo "::error::project.godot icinde textures/vram_compression/import_etc2_astc=true yok. Guncel project.godot dosyasini push edin."; exit 1; }
+          grep -q 'config/icon=' project.godot || { echo "::error::project.godot icinde config/icon yok. Guncel project.godot ve icon.svg dosyalarini push edin."; exit 1; }
+          test -f icon.svg || { echo "::error::icon.svg yok."; exit 1; }
 
       - name: Import project
         run: godot --headless --import || true
